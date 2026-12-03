@@ -177,7 +177,7 @@ window.OUTFIT_CONFIG = {
     onepieceUnderwear: ["onepieceunderwear1"],
     top:               [{ id: "top1", stiff: true }, { id: "top2", stiff: true, cuffs: true }],
     bottom:            ["pants1","pants2", { id: "skirt1", blows: true }],
-    dress:             [{ id: "dress1", back: true }],
+    dress:             [{ id: "dress1", back: true, onePieceSleeves: true, sleeveCutY: 812 }],
     bodysuit:          ["bodysuit1"],
     // Sleeves: jacket1_arm_L.png / jacket1_arm_R.png (boy: jacket1_arm_L_2.png / jacket1_arm_R_2.png).
     jacket:            ["jacket1"],
