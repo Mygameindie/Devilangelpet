@@ -26,8 +26,8 @@
 //  doesn't exist yet is hidden from that character, so you can add his art
 //  one picture at a time.
 //
-//  BOY CLOTHING RULES come from this file: he simply has no dress, skirt,
-//  top-underwear or one-piece list, so those tabs never appear for him.
+//  BOY CLOTHING RULES come from this file: he has a dress list, but no skirt,
+//  top-underwear or one-piece list.
 //  A category left out of a character's list is hidden from that
 //  character's Dress Up panel — that is all it takes to change what he can wear.
 //
@@ -58,6 +58,8 @@
 const DRESS1_SKIRT = {
   left: 0.31, right: 0.69, top: 0.72, bottom: 0.84,
 };
+// Imported princess dress (boy): the longer skirt has its own original bounds.
+const PRINCESS_SKIRT = { left: 0.24, right: 0.76, top: 0.695, bottom: 0.99 };
 
 //  RAGDOLL (ported from Computer-pet): each pixel of a garment moves with the
 //  body part under it (see clothing_template/README.md). Three flags change
@@ -124,13 +126,10 @@ window.OUTFIT_CONFIG = {
     left: 0.33,
     right: 0.77,
     top: 0.67,
-    bottom: 0.810,
+    bottom: 0.820,
   },
   tune: {
-    flare: 1.9,
-    lift: 0.90,
-    wave: 0.01,
-    curve: 0.12,
+    lift: 0.44, flare: 0.9, curve: 0.12, invert: 0,
   },
 },
     // The gold skirt of dress1. Its back picture has the same skirt in the same
@@ -139,6 +138,14 @@ window.OUTFIT_CONFIG = {
     // what is under it shows. Lower invert (e.g. 1.2) for a skirt that only
     // lifts flat to the waist; leave it out for a gentle billow.
     dress1: { style: "lift", region: DRESS1_SKIRT, backRegion: DRESS1_SKIRT, tune: { lift: 0.44, flare: 0.6, curve: 0.12, invert: 1.9 } },
+    dress1_2: { style: "lift", region: PRINCESS_SKIRT, backRegion: PRINCESS_SKIRT, tune: { lift: 0.44, flare: 0.6, curve: 0.12, invert: 1.9 } },
+    // Dress 2: matching blue dress geometry, keeping the native over-piece intact.
+    dress2: {
+      style: "lift",
+      region: { left: 285 / 851, right: 566 / 851, top: 775 / 1134, bottom: 1116 / 1134 },
+      tune: { lift: 0.34, flare: 0.38, curve: 0.04, wave: 0.035, tilt: 0.045, invert: 1.18, speed: 0.9 },
+    },
+    dress3: { style: "lift", region: { left: 0.32, right: 0.68, top: 0.715, bottom: 0.835 }, tune: { lift: 0.44, flare: 0.6, curve: 0.12, invert: 1.9 } },
   },
 
   // -------------------------------------------------------------------------
@@ -162,6 +169,7 @@ window.OUTFIT_CONFIG = {
     { key: "shoes",             label: "Shoes",                     z: 90  },
     { key: "glove",             label: "Glove",                     z: 140 },
     { key: "bunnysuitbow",      label: "Bunnysuit Bow",             z: 150 },
+    { key: "bow",               label: "Bow",                       z: 155 },
     { key: "glasses",           label: "Glasses",                   z: 160 },
     { key: "ears",              label: "Ears",                      z: 170 },
     { key: "hat",               label: "Hat",                       z: 180 },
@@ -172,28 +180,30 @@ window.OUTFIT_CONFIG = {
   // -------------------------------------------------------------------------
   pet1: {
     // whole: true keeps a bra in one piece on the body (cups and straps never go off with an arm).
-    topUnderwear:      [{ id: "topunderwear1", whole: true }, { id: "topunderwear2", whole: true }, { id: "topunderwear3", whole: true }, { id: "topunderwear4", whole: true }],
+    topUnderwear:      [{ id: "topunderwear1", whole: true }, { id: "topunderwear2", whole: true }, { id: "topunderwear3", whole: true }, { id: "topunderwear4", whole: true }, { id: "topunderwear5", whole: true }],
     bottomUnderwear:   [{ id: "bottomunderwear1", hangs: true }, "bottomunderwear2", "bottomunderwear3", "bottomunderwear4"],
     onepieceUnderwear: ["onepieceunderwear1"],
-    top:               [{ id: "top1", stiff: true }, { id: "top2", stiff: true, cuffs: true }],
-    bottom:            ["pants1","pants2", { id: "skirt1", blows: true }],
-    dress:             [{ id: "dress1", thumbnail: "dress1full", back: true, onePieceSleeves: false }],
+    top:               [{ id: "top1", stiff: true }, { id: "top2", stiff: true, cuffs: true }, { id: "knight_top", label: "Knight Armor", stiff: true, onePieceSleeves: false }],
+    bottom:            ["pants1","pants2", { id: "skirt1", blows: true }, { id: "knight_pants", label: "Knight Pants" }],
+    // Dress 2 uses its native _over picture, which already keeps the bodice whole.
+    dress:             [{ id: "dress1", thumbnail: "dress1full", back: true, onePieceSleeves: false }, { id: "dress2", onePieceSleeves: false, blows: 864 }, { id: "dress3", thumbnail: "dress3full", onePieceSleeves: false, blows: 812 }],
     bodysuit:          ["bodysuit1"],
     // Sleeves: jacket1_arm_L.png / jacket1_arm_R.png (boy: jacket1_arm_L_2.png / jacket1_arm_R_2.png).
     jacket:            ["jacket1"],
     socks:             ["socks1"],
-    shoes:             ["shoes1"],
+    shoes:             ["shoes1", { id: "knight_shoes", label: "Knight Boots" }],
     glove:             ["glove1"],
     bunnysuitbow:      ["bunnysuitbow1"],
+    bow:               ["bow1","bow2"],
     glasses:           ["glasses1"],
     ears:              ["ears1"],
-    hat:               ["hat1"],
+    hat:               ["hat1", "hat3", "hat4", { id: "knight_hat", label: "Knight Helmet" }],
   },
 
   // -------------------------------------------------------------------------
   // PET 2 — character 2, the BOY. Boy clothing rules:
-  // no top underwear, no one-piece underwear, no dress, no skirt. He wears
-  // boxers and pants instead, but CAN wear a bunnysuit bow and a bodysuit.
+  // no top underwear, no one-piece underwear, no skirt. He can wear
+  // boxers, pants, a dress, a bunnysuit bow and a bodysuit.
   // Art uses the "_2" suffix (e.g. "top1_2"); drop the matching PNGs in
   // images/. Any category left out here is hidden from his Dress Up panel.
   // -------------------------------------------------------------------------
@@ -201,15 +211,17 @@ window.OUTFIT_CONFIG = {
     bottomUnderwear:   ["bottomunderwear1_2", "boxers1_2", "boxers2_2"],
     top:               ["top1_2"],
     bottom:            ["pants1_2"],
+    dress:             [{ id: "dress1_2", onePieceSleeves: false, blows: 790 }],
     bodysuit:          ["bodysuit1_2"],
     jacket:            ["jacket1_2"],
     socks:             ["socks1_2"],
-    shoes:             ["shoes1_2"],
+    shoes:             ["shoes1_2", "shoes2_2"],
     glove:             ["glove1_2"],
     bunnysuitbow:      ["bunnysuitbow1_2"],
+    bow:               ["bow1_2"],
     glasses:           ["glasses1_2"],
     ears:              ["ears1_2"],
-    hat:               ["hat1_2"],
+    hat:               ["hat1_2", "hat2_2", "hat3_2"],
   },
 
   // What each character is already wearing when the game starts.

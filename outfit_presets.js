@@ -21,8 +21,7 @@
 //      colors:  { top: "Blue", bottom: "Green" } }
 //
 //  DIFFERENT OUTFIT PER CHARACTER: the two characters don't wear the same
-//  things (character 1 is a girl, character 2 is a boy — he has no dress or
-//  skirt). Give a preset a `pet2` (or `pet1`) block to say what THAT
+//  things (character 1 is a girl, character 2 is a boy — he has no skirt). Give a preset a `pet2` (or `pet1`) block to say what THAT
 //  character wears for this look; the top-level clothes/colors are used for
 //  everyone else. Example — girl wears a dress, boy wears top + pants:
 //
@@ -44,9 +43,36 @@
 
 window.OUTFIT_PRESETS = [
   {
+    // Boy only: the shared preset UI skips entries with an empty name.
+    get name() { return window.activePetIndex === 1 ? "princess" : ""; },
+    emoji: "👑",
+    pet2: { clothes: { dress: "dress1_2", bottomUnderwear: "bottomunderwear1_2", hat: "hat3_2", bow: "bow1_2" } },
+    // A stale button must not change the girl if the selected pet has changed.
+    get pet1() {
+      return {
+        clothes: { ...window.selectedClothes?.[0] },
+        colors: { ...window.clothingColors?.[0] },
+      };
+    },
+  },
+  {
+    // Girl only: the shared preset UI skips entries with an empty name.
+    get name() { return window.activePetIndex === 1 ? "" : "knight"; },
+    emoji: "🛡️",
+    clothes: { topUnderwear: "topunderwear1", bottomUnderwear: "bottomunderwear1", top: "knight_top", bottom: "knight_pants", shoes: "knight_shoes", hat: "knight_hat" },
+    // A stale button must not change the boy if the selected pet has changed.
+    get pet2() {
+      return {
+        clothes: { ...window.selectedClothes?.[1] },
+        colors: { ...window.clothingColors?.[1] },
+      };
+    },
+  },
+
+  {
     name: "Casual",
     emoji: "👕",
-    clothes: { hat: "hat1",
+    clothes: { hat: "hat1", bow: "bow1",
       bottomUnderwear: "bottomunderwear1",shoes: "shoes1", socks: "socks1",
       dress: "dress1"},
 	  pet2: {
@@ -98,3 +124,19 @@ window.OUTFIT_PRESETS = [
     clothes: {}, // take everything off
   },
 ];
+
+// Close the preset list when switching characters so girl-only entries never
+// remain visible for the boy. Keep the shared engine unchanged.
+(() => {
+  const setActivePet = window.setActivePet;
+  if (typeof setActivePet !== "function") return;
+  window.setActivePet = function (...args) {
+    const previous = window.activePetIndex;
+    const result = setActivePet.apply(this, args);
+    if (previous !== window.activePetIndex) {
+      const panel = document.getElementById("preset-panel");
+      if (panel) panel.style.display = "none";
+    }
+    return result;
+  };
+})();
